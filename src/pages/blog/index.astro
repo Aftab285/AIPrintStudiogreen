@@ -39,12 +39,12 @@ const articlesList = Object.values(articlesData);
               <span class="blog-card__read-time">📖 {art.readTime}</span>
             </div>
             <h2 class="blog-card__title">
-              <a href={`/blog/${art.slug}`}>{art.title}</a>
+              <a href={`/blog/${art.slug}/`}>{art.title}</a>
             </h2>
             <p class="blog-card__summary">{art.summary}</p>
             <div class="blog-card__footer">
               <span class="blog-card__date">{art.publishDate}</span>
-              <a href={`/blog/${art.slug}`} class="blog-card__link" aria-label={`Read complete in-depth guide on ${art.title}`}>
+              <a href={`/blog/${art.slug}/`} class="blog-card__link" aria-label={`Read complete in-depth guide on ${art.title}`}>
                 Read Article →
               </a>
             </div>

@@ -2,7 +2,7 @@ export const articlesData = {
   "how-to-print-ai-generated-images": {
     slug: "how-to-print-ai-generated-images",
     title: "How to Print AI-Generated Images: The Ultimate Commercial Printing Guide (2026)",
-    metaTitle: "How to Print AI Images (Midjourney, ChatGPT, DALL-E) — Complete Guide",
+    metaTitle: "How to Print AI Images From Midjourney & ChatGPT",
     metaDescription: "Step-by-step authoritative guide on how to print AI-generated artwork without blur, pixelation, or muddy colors. Covers DPI, CMYK conversion, vectorization, and commercial print specs.",
     publishDate: "August 2026",
     readTime: "8 min read",
@@ -249,6 +249,155 @@ Vector graphics (AI, SVG, EPS) store artwork as mathematical coordinates: anchor
         q: "Are your vector files compatible with laser engravers and CNC routers?",
         a: "Yes! Our clean, continuous single-stroke paths and closed boundary curves are 100% compatible with Glowforge, Epilog, Roland, Cricut, and CNC machinery.",
       },
+    ],
+  },
+  "how-many-social-media-posts-per-month": {
+    slug: "how-many-social-media-posts-per-month",
+    title: "How Many Social Media Posts Per Month Does a Small Business Need?",
+    metaTitle: "How Many Social Media Posts Per Month for a Small Business?",
+    metaDescription: "A practical guide to posting frequency for small businesses on Instagram, Facebook, LinkedIn and TikTok — plus how to plan a month of posts without burning out.",
+    publishDate: "December 2026",
+    readTime: "6 min read",
+    author: "AIPrintStudio Design Team",
+    category: "Social Media",
+    summary: "For most small businesses, 12–20 feed posts a month (three to five a week) plus regular stories is a realistic, effective target. Consistency matters more than volume: a schedule you can keep every month beats a burst of daily posts followed by silence.",
+    keyTakeaways: [
+      "A practical starting point is 3 feed posts per week (about 12 per month) on your main platform.",
+      "Stories and short videos can be added on top — they don't need the same polish as feed posts.",
+      "Plan a month in one sitting: offers, education, proof and behind-the-scenes.",
+      "Track which post types bring enquiries, then adjust the mix rather than the volume.",
+    ],
+    sections: [
+      {
+        heading: "The short answer: pick a number you can keep",
+        content: `There is no single magic number. Platforms reward accounts that post regularly, and customers trust pages that look active. For a small business with limited time, we recommend starting with **three feed posts per week** on your main platform — around 12 per month — and growing from there.
+
+If you have the capacity, **4–5 posts per week (16–20 per month)** gives you room for promotions, educational posts and reels without repeating yourself.`,
+      },
+      {
+        heading: "A simple monthly content mix",
+        content: `A month of 12 posts can be split like this:
+
+* **4 promotional posts** — offers, new products, booking reminders.
+* **4 educational posts** — tips, FAQs, how-tos (carousels work well here).
+* **2 proof posts** — reviews, before/after results, case studies.
+* **2 personal posts** — your team, your process, behind the scenes.
+
+Turning two or three of these into short videos usually increases reach. If you need help, our [monthly social media posts package](/services/monthly-social-media-posts/) delivers the whole month in one batch.`,
+      },
+      {
+        heading: "Platform by platform",
+        content: `**Instagram & Facebook:** 3–5 feed posts per week plus stories on most days. Reels help new people discover you.
+
+**LinkedIn:** 2–3 posts per week is enough for most B2B businesses. Text posts and document carousels perform well.
+
+**TikTok:** Short videos work best when posted frequently. If video is new to you, start with 2–3 per week. Our [reels and TikTok editing service](/services/short-form-video-editing/) can turn your raw phone clips into finished videos.`,
+      },
+      {
+        heading: "Save time by batching",
+        content: `The easiest way to stay consistent is to plan and design the whole month at once. Write a list of dates, offers and holidays, assign a post to each slot, design them in one style, and schedule everything with Meta Business Suite or another scheduler.
+
+If you would rather hand it off completely, our [social media management service](/services/social-media-management/) handles planning, design, captions, scheduling and monthly reporting.`,
+      },
+    ],
+    faqs: [
+      { q: "Is posting every day better?", a: "Only if you can keep the quality up. Daily low-effort posts usually perform worse than three strong posts a week." },
+      { q: "Do stories count as posts?", a: "Stories are separate from feed posts. They're great for quick updates and don't need to be designed as carefully." },
+    ],
+  },
+  "flyer-size-bleed-resolution-guide": {
+    slug: "flyer-size-bleed-resolution-guide",
+    title: "Flyer Sizes, Bleed and Resolution: A Print-Ready Checklist",
+    metaTitle: "Flyer Sizes, Bleed & Resolution — Print-Ready Checklist",
+    metaDescription: "Standard flyer sizes (A5, A4, US Letter), how much bleed to add, what resolution to use and how to export a print-ready PDF so your printer accepts the file.",
+    publishDate: "December 2026",
+    readTime: "5 min read",
+    author: "AIPrintStudio Design Team",
+    category: "Print Design",
+    summary: "A print-ready flyer needs the right trim size, 0.125\" (3 mm) of bleed on every side, important content kept inside a safe margin, images at 300 DPI at final size, and CMYK colour — exported as a PDF with crop marks.",
+    keyTakeaways: [
+      "Common sizes: A5 (148×210 mm), A4 (210×297 mm), US Letter (8.5×11\"), 4×6\" and 5×7\".",
+      "Add 3 mm (0.125\") bleed on all sides and keep text at least 3–5 mm inside the trim.",
+      "Use images that are 300 DPI at the printed size.",
+      "Export as a PDF (often PDF/X-1a or PDF/X-4) in CMYK, with crop marks if your printer asks.",
+    ],
+    sections: [
+      {
+        heading: "1. Choose the right flyer size",
+        content: `Outside North America, the most common flyer sizes are **A5** (148×210 mm) and **A4** (210×297 mm). In the US and Canada, **US Letter** (8.5×11"), **half letter** (5.5×8.5"), **4×6"** and **5×7"** are popular.
+
+Always check the exact size with your print shop before designing — changing size later can break the layout.`,
+      },
+      {
+        heading: "2. Add bleed and a safe margin",
+        content: `Printers trim large sheets, and the cut can move slightly. If your background stops exactly at the edge, you may get a thin white line.
+
+* **Bleed:** extend backgrounds and images 3 mm (0.125") past the trim on every side.
+* **Safe margin:** keep text and logos at least 3–5 mm inside the trim line.
+
+An A4 flyer with bleed is therefore 216×303 mm.`,
+      },
+      {
+        heading: "3. Check resolution and colour",
+        content: `Photos should be **300 DPI at the final size**. An A4 flyer needs roughly 2480×3508 pixels, before bleed. Screenshots and AI-generated images are usually far smaller, which is why they print blurry.
+
+Set the document to **CMYK**. Bright RGB colours like neon green and electric blue can look duller in print, so it's better to see that before printing rather than after.
+
+If your flyer only exists as an image or AI output, we can [rebuild it in Illustrator](/services/recreate-design-in-illustrator/) so it's sharp at any size.`,
+      },
+      {
+        heading: "4. Export the print PDF",
+        content: `Export a PDF with bleed included and crop marks if requested. Many printers prefer **PDF/X-1a** or **PDF/X-4**. Outline or embed fonts so the text can't change on the printer's computer.
+
+Need it done for you? Our [flyer design service](/services/flyer-design/) delivers print-ready PDFs plus social media versions.`,
+      },
+    ],
+    faqs: [
+      { q: "Is 150 DPI enough for a flyer?", a: "It may look acceptable from a distance, but 300 DPI is the standard for flyers and other items people hold close." },
+      { q: "Can I print a flyer designed in Canva?", a: "Yes, if you export a PDF for print with bleed. For some printers you may need a CMYK file, which we can prepare." },
+    ],
+  },
+  "recreate-design-from-image-in-illustrator": {
+    slug: "recreate-design-from-image-in-illustrator",
+    title: "Lost the Original File? How to Get an Editable Illustrator Version of Any Design",
+    metaTitle: "How to Recreate a Design From an Image in Illustrator",
+    metaDescription: "Only have a photo, screenshot or AI image of your design? Compare the ways to get an editable vector version in Adobe Illustrator.",
+    publishDate: "December 2026",
+    readTime: "6 min read",
+    author: "AIPrintStudio Design Team",
+    category: "Vectorization",
+    summary: "To turn an image of a design into an editable Illustrator file, you can auto-trace it (fast but messy), use AI vectorizers (better for simple shapes), or manually recreate it — redrawing shapes with the pen tool and resetting text with real fonts. Manual recreation is the only option that gives clean shapes and editable text.",
+    keyTakeaways: [
+      "Image Trace works for simple, high-contrast logos — not for text or detailed layouts.",
+      "Text in an image can't be 'converted'; it has to be retyped with a matching font.",
+      "Manual recreation gives clean, lightweight files that printers and sign makers accept.",
+      "Send the largest, straightest image you have — it makes recreation faster and more accurate.",
+    ],
+    sections: [
+      {
+        heading: "Why an image isn't the same as a design file",
+        content: `A JPG, PNG or screenshot is a grid of pixels. You can't change the words, swap colours cleanly or enlarge it for a banner without blur. An Illustrator file (.AI, .SVG, .EPS, .PDF) stores shapes and text as editable objects that scale to any size.
+
+That's why print shops and sign makers ask for "the vector file" — and why AI-generated designs from ChatGPT, Midjourney or Gemini often can't be printed large as they are.`,
+      },
+      {
+        heading: "Option 1: Image Trace (auto-trace)",
+        content: `Illustrator's Image Trace converts pixels into shapes automatically. It's fine for a simple, bold logo on a white background. For anything more detailed, it creates thousands of jagged points, merges colours into blobs and turns text into wobbly shapes that can't be edited.`,
+      },
+      {
+        heading: "Option 2: AI vectorizer tools",
+        content: `Newer AI vectorizers produce smoother results than Image Trace, especially for icons and flat illustrations. They still can't produce real editable text, and they often add small artefacts you need to clean up before printing.`,
+      },
+      {
+        heading: "Option 3: Manual recreation",
+        content: `A designer redraws each shape with the pen tool, matches the fonts and resets all text, recreates colours as proper swatches, and organises everything into layers. The result is clean, editable and print-ready.
+
+This is what our [design recreation in Illustrator service](/services/recreate-design-in-illustrator/) does, from flyers and labels to AI artwork. For logos specifically, see [logo vectorization](/services/logo-vectorization/).`,
+      },
+    ],
+    faqs: [
+      { q: "How do I find the font used in an image?", a: "Font identification tools can suggest matches, but results vary. A designer can match the font or choose a very close alternative and adjust spacing by eye." },
+      { q: "Can a blurry photo be recreated?", a: "Usually yes, if the shapes and words are readable. Because the design is redrawn, the blur doesn't carry into the new file." },
     ],
   },
 };

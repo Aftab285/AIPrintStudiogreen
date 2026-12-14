@@ -49,7 +49,7 @@ const articleSchema = {
 <Layout
   title={`${article.metaTitle} | AIPrintStudio`}
   description={article.metaDescription}
-  canonical={`https://aiprintstudio.com/blog/${article.slug}`}
+  canonical={`https://aiprintstudio.com/blog/${article.slug}/`}
   type="article"
   schema={articleSchema}
 >
@@ -61,7 +61,7 @@ const articleSchema = {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Knowledge Hub", href: "/blog" },
+            { label: "Knowledge Hub", href: "/blog/" },
             { label: article.category },
           ]}
         />
@@ -109,7 +109,8 @@ const articleSchema = {
                   set:html={sec.content
                     .replace(/\n\n/g, "<p>")
                     .replace(/\n\* /g, "<li>")
-                    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}
+                    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                    .replace(/\[([^\]]+)\]\((\/[^)]+)\)/g, '<a href="$2">$1</a>')}
                 />
               </section>
             ))}
@@ -122,7 +123,7 @@ const articleSchema = {
               <div class="faq-list">
                 {article.faqs.map((faq) => (
                   <div class="faq-card">
-                    <h4 class="faq-card__question">Q: {faq.q}</h4>
+                    <h3 class="faq-card__question">{faq.q}</h3>
                     <p class="faq-card__answer">{faq.a}</p>
                   </div>
                 ))}
@@ -147,7 +148,7 @@ const articleSchema = {
             >
               Talk to Me on WhatsApp →
             </a>
-            <a href="/contact" class="btn btn--outline btn--full mt-2" aria-label="Request a free commercial pre-press project quote">
+            <a href="/contact/" class="btn btn--outline btn--full mt-2" aria-label="Request a free commercial pre-press project quote">
               Get a Free Quote
             </a>
           </div>
@@ -155,12 +156,12 @@ const articleSchema = {
           <div class="sidebar-links-box mt-6">
             <h4>Popular Pre-Press Services</h4>
             <ul>
-              <li><a href="/services/ai-artwork-recreation">AI Artwork Recreation</a></li>
-              <li><a href="/services/ai-image-to-vector">AI Image to Vector</a></li>
-              <li><a href="/services/t-shirt-artwork">T-Shirt &amp; Apparel Prep</a></li>
-              <li><a href="/services/logo-vectorization">Logo Vectorization</a></li>
-              <li><a href="/services/poster-preparation">Large Format Posters</a></li>
-              <li><a href="/services/cmyk-conversion">CMYK Color Calibration</a></li>
+              <li><a href="/services/ai-artwork-recreation/">AI Artwork Recreation</a></li>
+              <li><a href="/services/ai-image-to-vector/">AI Image to Vector</a></li>
+              <li><a href="/services/t-shirt-artwork/">T-Shirt &amp; Apparel Prep</a></li>
+              <li><a href="/services/logo-vectorization/">Logo Vectorization</a></li>
+              <li><a href="/services/poster-preparation/">Large Format Posters</a></li>
+              <li><a href="/services/cmyk-conversion/">CMYK Color Calibration</a></li>
             </ul>
           </div>
         </aside>

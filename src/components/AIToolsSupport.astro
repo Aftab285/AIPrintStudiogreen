@@ -2,7 +2,7 @@
 import { toolsData } from "../data/toolsData.js";
 
 const toolsList = Object.values(toolsData);
-const extraTools = ["Claude", "Gemini", "Leonardo AI", "Recraft", "DeepSeek", "Kimi"];
+const extraTools = ["Gemini", "Leonardo AI", "Recraft", "DeepSeek", "Kimi"];
 ---
 
 <section class="tools-section" id="supported-tools" aria-labelledby="tools-heading">
@@ -29,7 +29,7 @@ const extraTools = ["Claude", "Gemini", "Leonardo AI", "Recraft", "DeepSeek", "K
             <span class="tool-card__spec">Native: {tool.nativeRes}</span>
             <span class="tool-card__spec text-success">Target: {tool.targetRes}</span>
           </div>
-          <a href={`/guides/${tool.slug}`} class="tool-card__link" aria-label={`Read complete commercial printing guide for ${tool.name} artwork`}>
+          <a href={`/guides/${tool.slug}/`} class="tool-card__link" aria-label={`Read complete commercial printing guide for ${tool.name} artwork`}>
             Read {tool.name} Printing Guide →
           </a>
         </div>

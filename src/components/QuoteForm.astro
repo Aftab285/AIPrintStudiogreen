@@ -8,7 +8,7 @@ const { defaultService = "AI Artwork Recreation" } = Astro.props;
 
 <div class="quote-form-card" id="quote-form-wrapper">
   <div class="quote-form-card__header">
-    <h3 class="quote-form-card__title">Get a Free Pre-Press Quote</h3>
+    <h3 class="quote-form-card__title">Get a Free Quote</h3>
     <p class="quote-form-card__subtitle">
       Get expert file inspection and a personalized quote within 15 minutes.
     </p>
@@ -63,19 +63,33 @@ const { defaultService = "AI Artwork Recreation" } = Astro.props;
           <option value="Product Label Design" selected={defaultService.includes("Label")}>Product Label Design</option>
           <option value="CMYK Color Conversion" selected={defaultService.includes("CMYK")}>CMYK Color Conversion</option>
           <option value="Preflight Inspection Audit" selected={defaultService.includes("Preflight")}>Preflight Inspection Audit</option>
+          <option value="Graphic Design" selected={defaultService.includes("Graphic Design")}>Graphic Design (general)</option>
+          <option value="Social Media Post Design" selected={defaultService.includes("Social Media Post")}>Social Media Post Design</option>
+          <option value="Social Media Management" selected={defaultService.includes("Social Media Management")}>Social Media Management</option>
+          <option value="Monthly Social Media Posts" selected={defaultService.includes("Monthly Social")}>Monthly Social Media Posts</option>
+          <option value="Reels / Video Editing" selected={defaultService.includes("Short-Form")}>Reels / TikTok Video Editing</option>
+          <option value="AI Video Ads" selected={defaultService.includes("AI Video")}>AI Video Ads</option>
+          <option value="Flyer Design" selected={defaultService.includes("Flyer")}>Flyer Design</option>
+          <option value="Billboard Design" selected={defaultService.includes("Billboard")}>Billboard Design</option>
+          <option value="Logo Design" selected={defaultService === "Custom Logo Design With Vector Source Files"}>Logo Design</option>
+          <option value="Brochure Design" selected={defaultService.includes("Brochure")}>Brochure Design</option>
+          <option value="Menu Design" selected={defaultService.includes("Menu")}>Menu Design</option>
+          <option value="YouTube Thumbnail" selected={defaultService.includes("YouTube")}>YouTube Thumbnail Design</option>
+          <option value="Recreate Design in Illustrator" selected={defaultService.includes("Recreate Any Design")}>Recreate Design in Illustrator</option>
+          <option value="POD Design Fix" selected={defaultService.includes("Print-on-Demand")}>Print-on-Demand Design Fix</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label for="quote-ai-tool">AI Tool Used</label>
+        <label for="quote-ai-tool">AI Tool Used (if any)</label>
         <select id="quote-ai-tool" name="aiTool">
+          <option value="Not applicable">Not applicable / no AI</option>
           <option value="Midjourney">Midjourney</option>
           <option value="ChatGPT / DALL-E">ChatGPT / DALL·E</option>
           <option value="Flux">Flux</option>
           <option value="Ideogram">Ideogram</option>
           <option value="Canva AI">Canva AI</option>
           <option value="Adobe Firefly">Adobe Firefly</option>
-          <option value="Claude">Claude</option>
           <option value="Gemini">Gemini</option>
           <option value="Leonardo AI">Leonardo AI</option>
           <option value="Other">Other / Multiple</option>
@@ -95,7 +109,7 @@ const { defaultService = "AI Artwork Recreation" } = Astro.props;
       </div>
 
       <div class="form-group">
-        <label for="quote-substrate">Print Application</label>
+        <label for="quote-substrate">Where Will It Be Used?</label>
         <select id="quote-substrate" name="substrate">
           <option value="Posters / Wall Art">Posters / Wall Art</option>
           <option value="T-Shirts / Apparel">T-Shirts / Apparel</option>
@@ -105,6 +119,8 @@ const { defaultService = "AI Artwork Recreation" } = Astro.props;
           <option value="Business Cards">Business Cards</option>
           <option value="Product Labels">Product Labels</option>
           <option value="Banners / Signage">Banners / Signage</option>
+          <option value="Social Media (online only)">Social Media (online only)</option>
+          <option value="Video">Video</option>
           <option value="Other">Other</option>
         </select>
       </div>
@@ -124,7 +140,7 @@ const { defaultService = "AI Artwork Recreation" } = Astro.props;
       Send Project Details on WhatsApp →
     </button>
     <span class="quote-form-disclaimer">
-      🔒 100% Confidential. We never share your AI artwork or business details.
+      🔒 100% Confidential. We never share your files or business details.
     </span>
   </form>
 </div>
@@ -145,7 +161,7 @@ const { defaultService = "AI Artwork Recreation" } = Astro.props;
     const substrate = fd.get("substrate") as string;
     const notes = (fd.get("notes") as string) || "None";
 
-    const msg = `Hello! I would like a quote for AI Print Preparation:
+    const msg = `Hello! I would like a quote for a design project:
 - Name: ${name}
 - Email: ${email}
 - Service Needed: ${service}

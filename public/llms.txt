@@ -1,0 +1,29 @@
+# AIPrintStudio
+
+> AIPrintStudio is a remote graphic design studio offering graphic design, social media post design and management, short-form video editing, AI video ads, flyer, billboard, logo, brochure and menu design — and recreation of AI-generated or existing designs as editable, print-ready Adobe Illustrator vector files. Contact: contact@aiprintstudio.com, WhatsApp +92 347 9429415. Serves clients in the US, UK, Canada, Australia, Europe and the Middle East.
+
+## Graphic design, social media & video
+- [Graphic design services](https://aiprintstudio.com/services/graphic-design-services/): all design services for small businesses
+- [Social media post design](https://aiprintstudio.com/services/social-media-post-design/)
+- [Social media management](https://aiprintstudio.com/services/social-media-management/)
+- [Monthly social media posts](https://aiprintstudio.com/services/monthly-social-media-posts/)
+- [Reels, TikTok & Shorts video editing](https://aiprintstudio.com/services/short-form-video-editing/)
+- [AI video ads for social media](https://aiprintstudio.com/services/ai-video-ads/)
+- [Flyer design](https://aiprintstudio.com/services/flyer-design/)
+- [Billboard design](https://aiprintstudio.com/services/billboard-design/)
+- [Logo design](https://aiprintstudio.com/services/logo-design/)
+- [Brochure design](https://aiprintstudio.com/services/brochure-design/)
+- [Restaurant menu design](https://aiprintstudio.com/services/menu-design/)
+- [YouTube thumbnail design](https://aiprintstudio.com/services/youtube-thumbnail-design/)
+
+## Recreation, vectorization & print preparation
+- [Recreate any design in Adobe Illustrator](https://aiprintstudio.com/services/recreate-design-in-illustrator/)
+- [Print-on-demand design fix (Printify, Printful, DTF)](https://aiprintstudio.com/services/print-on-demand-design-fix/)
+- [AI artwork recreation](https://aiprintstudio.com/services/ai-artwork-recreation/)
+- [AI image to vector](https://aiprintstudio.com/services/ai-image-to-vector/)
+- [Logo vectorization](https://aiprintstudio.com/services/logo-vectorization/)
+- [All services](https://aiprintstudio.com/services/)
+
+## Guides
+- [Blog](https://aiprintstudio.com/blog/)
+- [AI tool print guides](https://aiprintstudio.com/guides/)
