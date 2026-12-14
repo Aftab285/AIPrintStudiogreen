@@ -1,0 +1,44 @@
+---
+import { designServicesData } from "../data/designServicesData.js";
+
+const services = Object.values(designServicesData).filter((s) => s.slug !== "graphic-design-services");
+const groups = ["Social Media", "Video", "Print Design", "Branding", "Recreation"];
+---
+
+<section class="services-section design-services-section" id="design-services" aria-labelledby="design-services-heading">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-badge">Graphic Design · Social Media · Video</span>
+      <h2 class="section-title" id="design-services-heading">
+        Everything Your Brand Needs, <span class="highlight-text">Designed by Hand</span>
+      </h2>
+      <p class="section-subtitle">
+        One designer for your social media posts, monthly content, reels, AI video ads, flyers, billboards and logos —
+        plus recreating any image or AI design in Adobe Illustrator so it's editable and ready to print.
+        <a href="/services/graphic-design-services/">See all graphic design services →</a>
+      </p>
+    </div>
+
+    <div class="services-grid">
+      {groups.flatMap((g) => services.filter((s) => s.category === g)).map((srv) => (
+        <div class="service-card">
+          <div class="service-card__header">
+            <span class="service-card__badge">{srv.category}</span>
+          </div>
+          <h3 class="service-card__title">
+            <a href={`/services/${srv.slug}/`}>{srv.shortTitle}</a>
+          </h3>
+          <p class="service-card__desc">{srv.metaDescription}</p>
+          <div class="service-card__meta">
+            <span class="service-card__turnaround">⚡ {srv.turnaround}</span>
+          </div>
+          <div class="service-card__footer">
+            <a href={`/services/${srv.slug}/`} class="service-card__link" aria-label={`Learn more about ${srv.shortTitle}`}>
+              View {srv.shortTitle} →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

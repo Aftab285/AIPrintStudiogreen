@@ -8,16 +8,38 @@ interface Props {
   ogImage?: string;
   type?: string;
   schema?: any;
+  preloadHero?: boolean;
 }
 
 const {
   title = "AIPrintStudio — Transform AI Artwork into Print-Ready Perfection",
   description = "We professionally recreate your AI-generated images into high-resolution, commercial print-ready files. Expert CMYK conversion, vector artwork, and 300+ DPI output.",
-  canonical = Astro.url.href,
+  canonical: canonicalProp,
   ogImage = "/logo.jpg",
   type = "website",
   schema,
+  preloadHero = false,
 } = Astro.props;
+
+// Canonical URLs must match the real (trailing-slash) URLs listed in the sitemap.
+// A canonical that points to a redirecting URL confuses Google and blocks indexing.
+const normalizeCanonical = (u: string) => {
+  const url = new URL(u, "https://aiprintstudio.com");
+  url.protocol = "https:";
+  url.host = "aiprintstudio.com";
+  url.search = "";
+  url.hash = "";
+  if (!url.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(url.pathname)) url.pathname += "/";
+  return url.href;
+};
+const canonical = normalizeCanonical(canonicalProp || Astro.url.pathname);
+
+// Keep <title> within ~60 characters so Google doesn't truncate it.
+// Append the brand only when it fits; drop a trailing "| AIPrintStudio" if the title is too long.
+const baseTitle = title.replace(/\s*\|\s*AIPrintStudio\s*$/, "");
+const pageTitle = title.includes("AIPrintStudio") && !/\|\s*AIPrintStudio\s*$/.test(title)
+  ? title
+  : (baseTitle.length + 16 <= 62 ? `${baseTitle} | AIPrintStudio` : baseTitle);
 
 const siteUrl = "https://aiprintstudio.com";
 const fullOgImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
@@ -31,70 +53,68 @@ const fullOgImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogIma
     <link rel="icon" type="image/webp" href="/logo-80.webp" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title.includes("AIPrintStudio") ? title : `${title} | AIPrintStudio`}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="AI print-ready artwork, print-ready AI artwork, AI artwork printing, AI image to vector, AI artwork to vector, CMYK conversion, RGB to CMYK, 300 DPI artwork, print file preparation, artwork recreation, AI logo vectorization, vector conversion, commercial print artwork" />
     <link rel="canonical" href={canonical} />
 
-    {/* Preload only the primary LCP hero image with exact responsive media query */}
-    <link rel="preload" as="image" href="/hero-after-220.webp" type="image/webp" media="(max-width: 480px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/hero-after-300.webp" type="image/webp" media="(min-width: 481px) and (max-width: 768px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/hero-after-600.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
+    {/* Preload the LCP hero image on the homepage only (other pages don't show it) */}
+    {preloadHero && (
+      <Fragment>
+        <link rel="preload" as="image" href="/hero-after-220.webp" type="image/webp" media="(max-width: 480px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/hero-after-300.webp" type="image/webp" media="(min-width: 481px) and (max-width: 768px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/hero-after-600.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
+      </Fragment>
+    )}
 
     {/* Open Graph */}
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="AIPrintStudio" />
-    <meta property="og:title" content={title} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOgImageUrl} />
 
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImageUrl} />
 
     <meta name="robots" content="index, follow" />
 
-    {/* Default Organization & Website Schema */}
+    {/* Sitewide entity schema: one business entity referenced by every page */}
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "ProfessionalService",
+      "@id": "https://aiprintstudio.com/#organization",
       name: "AIPrintStudio",
-      url: "https://aiprintstudio.com",
-      logo: "https://aiprintstudio.com/logo-80.webp",
-      description: "Professional AI artwork recreation for commercial print-ready files.",
+      alternateName: "AI Print Studio",
+      url: "https://aiprintstudio.com/",
+      logo: "https://aiprintstudio.com/logo.jpg",
+      image: "https://aiprintstudio.com/logo.jpg",
+      description: "Graphic design, social media design and management, video editing and print-ready artwork studio. We recreate AI-generated and existing designs as editable Adobe Illustrator vector files.",
+      email: "contact@aiprintstudio.com",
+      telephone: "+923479429415",
+      priceRange: "$$",
+      areaServed: ["United States", "United Kingdom", "Canada", "Australia", "European Union", "United Arab Emirates", "Pakistan"],
+      knowsAbout: ["Graphic design", "Social media post design", "Social media management", "Short-form video editing", "AI video ads", "Flyer design", "Billboard design", "Logo design", "Vectorization", "Adobe Illustrator", "Print pre-press", "CMYK conversion"],
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+923479429415",
+        email: "contact@aiprintstudio.com",
         contactType: "customer service",
-        areaServed: ["US", "CA", "GB", "AU"],
-        availableLanguage: "English",
+        availableLanguage: ["English", "Urdu"],
       },
     })} />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://aiprintstudio.com/#website",
       name: "AIPrintStudio",
-      url: "https://aiprintstudio.com",
-    })} />
-
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Service",
-      serviceType: "AI Artwork Recreation & Print Preparation",
-      provider: {
-        "@type": "Organization",
-        name: "AIPrintStudio",
-      },
-      areaServed: [
-        { "@type": "Country", name: "United States" },
-        { "@type": "Country", name: "Canada" },
-        { "@type": "Country", name: "United Kingdom" },
-        { "@type": "Country", name: "Australia" },
-      ],
+      url: "https://aiprintstudio.com/",
+      publisher: { "@id": "https://aiprintstudio.com/#organization" },
     })} />
 
     {schema && (

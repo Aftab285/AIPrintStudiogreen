@@ -29,7 +29,7 @@ const servicesList = Object.values(servicesData);
             <span class="service-card__badge">{srv.badge}</span>
           </div>
           <h3 class="service-card__title">
-            <a href={`/services/${srv.slug}`}>{srv.shortTitle}</a>
+            <a href={`/services/${srv.slug}/`}>{srv.shortTitle}</a>
           </h3>
           <p class="service-card__desc">{srv.summary}</p>
           
@@ -39,7 +39,7 @@ const servicesList = Object.values(servicesData);
           </div>
 
           <div class="service-card__footer">
-            <a href={`/services/${srv.slug}`} class="service-card__link" aria-label={`Explore full technical specifications for ${srv.shortTitle}`}>
+            <a href={`/services/${srv.slug}/`} class="service-card__link" aria-label={`Explore full technical specifications for ${srv.shortTitle}`}>
               Explore {srv.shortTitle} Specifications →
             </a>
           </div>

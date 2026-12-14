@@ -8,14 +8,14 @@ const { activePath = "/" } = Astro.props;
 const whatsappUrl =
   "https://wa.me/923479429415?text=" +
   encodeURIComponent(
-    "Hello! I created artwork using AI and need it professionally recreated into a commercial print-ready file. Can we discuss my project?"
+    "Hello! I need help with a design project (graphic design / social media / print-ready files). Can we discuss it?"
   );
 ---
 
 <nav class="navbar" id="site-navbar" role="navigation" aria-label="Main navigation">
   <div class="container">
     {/* Brand */}
-    <a href="/" class="navbar__brand" aria-label="AIPrintStudio Homepage — Professional AI Artwork Recreation">
+    <a href="/" class="navbar__brand" aria-label="AIPrintStudio homepage">
       <picture>
         <source srcset="/logo-80.webp" type="image/webp" />
         <img
@@ -31,7 +31,7 @@ const whatsappUrl =
       <div class="navbar__brand-text">
         <span class="navbar__brand-name">AIPrintStudio</span>
         <span class="navbar__brand-tagline">
-          Your AI Art, Perfect for Print.
+          Design · Social Media · Print
         </span>
       </div>
     </a>
@@ -44,7 +44,7 @@ const whatsappUrl =
         </a>
       </li>
       <li>
-        <a href="/services" class={`navbar__link navbar__link--has-dropdown ${activePath.startsWith("/services") ? "active" : ""}`} aria-label="Commercial Pre-Press Print Services">
+        <a href="/services/" class={`navbar__link navbar__link--has-dropdown ${activePath.startsWith("/services") ? "active" : ""}`} aria-label="Graphic design, social media and print services">
           Services
           <svg viewBox="0 0 10 6" fill="none" aria-hidden="true">
             <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -52,27 +52,27 @@ const whatsappUrl =
         </a>
       </li>
       <li>
-        <a href="/how-it-works" class={`navbar__link ${activePath === "/how-it-works" ? "active" : ""}`} aria-label="How our 4-step artwork reproduction process works">
+        <a href="/how-it-works/" class={`navbar__link ${activePath === "/how-it-works" ? "active" : ""}`} aria-label="How our 4-step artwork reproduction process works">
           How It Works
         </a>
       </li>
       <li>
-        <a href="/portfolio" class={`navbar__link ${activePath === "/portfolio" ? "active" : ""}`} aria-label="Commercial pre-press portfolio and samples">
+        <a href="/portfolio/" class={`navbar__link ${activePath === "/portfolio" ? "active" : ""}`} aria-label="Commercial pre-press portfolio and samples">
           Portfolio
         </a>
       </li>
       <li>
-        <a href="/blog" class={`navbar__link ${activePath.startsWith("/blog") ? "active" : ""}`} aria-label="AI printing knowledge hub and tutorials">
+        <a href="/blog/" class={`navbar__link ${activePath.startsWith("/blog") ? "active" : ""}`} aria-label="AI printing knowledge hub and tutorials">
           Blog
         </a>
       </li>
       <li>
-        <a href="/about" class={`navbar__link ${activePath === "/about" ? "active" : ""}`} aria-label="About AIPrintStudio and our team">
+        <a href="/about/" class={`navbar__link ${activePath === "/about" ? "active" : ""}`} aria-label="About AIPrintStudio and our team">
           About
         </a>
       </li>
       <li>
-        <a href="/contact" class={`navbar__link ${activePath === "/contact" ? "active" : ""}`} aria-label="Contact AIPrintStudio for a custom project quote">
+        <a href="/contact/" class={`navbar__link ${activePath === "/contact" ? "active" : ""}`} aria-label="Contact AIPrintStudio for a custom project quote">
           Contact
         </a>
       </li>

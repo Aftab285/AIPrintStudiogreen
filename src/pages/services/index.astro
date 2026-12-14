@@ -7,13 +7,15 @@ import WhatsAppFloat from "../../components/WhatsAppFloat.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CTABanner from "../../components/CTABanner.astro";
 import { servicesData } from "../../data/servicesData.js";
+import { designServicesData } from "../../data/designServicesData.js";
+const designList = Object.values(designServicesData);
 
 const servicesList = Object.values(servicesData);
 ---
 
 <Layout
-  title="Commercial AI Print Services — Vectorization, CMYK & Pre-Press | AIPrintStudio"
-  description="Browse all 13 commercial pre-press services for AI-generated images. AI artwork recreation, logo vectorization, t-shirt prep, poster scaling, packaging dielines, and KDP covers."
+  title="Graphic Design, Social Media & Print Services | AIPrintStudio"
+  description="Graphic design, social media posts and management, reels, AI video ads, flyers, billboards and logos, plus AI-to-vector and print-ready file preparation."
 >
   <AnnouncementBar />
   <Navbar activePath="/services" />
@@ -22,15 +24,42 @@ const servicesList = Object.values(servicesData);
       <div class="container">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
         <h1 class="subpage-hero__title">
-          Commercial Print-Ready Services for <span class="highlight-text">AI Artwork</span>
+          Graphic Design, Social Media &amp; <span class="highlight-text">Print-Ready Services</span>
         </h1>
         <p class="subpage-hero__subtitle">
-          We convert raw AI images from Midjourney, ChatGPT, DALL·E, and Flux into 100% press-ready vector and high-resolution master files for physical printing.
+          Design for social media and print, video for Reels and TikTok, and expert recreation of AI-generated or existing designs into editable, press-ready Adobe Illustrator files.
         </p>
       </div>
     </div>
 
     <section class="services-hub-section">
+      <div class="container">
+        <h2 class="section-title">Graphic Design, Social Media &amp; Video</h2>
+        <div class="services-hub-grid">
+          {designList.map((srv) => (
+            <div class="service-hub-card">
+              <div class="service-hub-card__top">
+                <span class="service-hub-card__badge">{srv.category}</span>
+                <span class="service-hub-card__price">✓ Editable Files</span>
+              </div>
+              <h3 class="service-hub-card__title">
+                <a href={`/services/${srv.slug}/`}>{srv.title}</a>
+              </h3>
+              <p class="service-hub-card__desc">{srv.summary}</p>
+              <div class="service-hub-card__footer">
+                <span class="service-hub-card__turnaround">⚡ {srv.turnaround}</span>
+                <a href={`/services/${srv.slug}/`} class="btn btn--outline btn--sm" aria-label={`Learn more about ${srv.shortTitle}`}>
+                  View {srv.shortTitle} →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="services-hub-section">
+      <div class="container"><h2 class="section-title">AI Artwork &amp; Print Pre-Press Services</h2></div>
       <div class="container">
         <div class="services-hub-grid">
           {servicesList.map((srv) => (
@@ -39,9 +68,9 @@ const servicesList = Object.values(servicesData);
                 <span class="service-hub-card__badge">{srv.badge}</span>
                 <span class="service-hub-card__price">✓ Press-Ready</span>
               </div>
-              <h2 class="service-hub-card__title">
-                <a href={`/services/${srv.slug}`}>{srv.title}</a>
-              </h2>
+              <h3 class="service-hub-card__title">
+                <a href={`/services/${srv.slug}/`}>{srv.title}</a>
+              </h3>
               <p class="service-hub-card__desc">{srv.summary}</p>
               
               <div class="service-hub-card__deliverables">
@@ -55,7 +84,7 @@ const servicesList = Object.values(servicesData);
 
               <div class="service-hub-card__footer">
                 <span class="service-hub-card__turnaround">⚡ {srv.turnaround}</span>
-                <a href={`/services/${srv.slug}`} class="btn btn--outline btn--sm" aria-label={`Explore full commercial specifications for ${srv.shortTitle}`}>
+                <a href={`/services/${srv.slug}/`} class="btn btn--outline btn--sm" aria-label={`Explore full commercial specifications for ${srv.shortTitle}`}>
                   Explore {srv.shortTitle} Specs →
                 </a>
               </div>
@@ -68,9 +97,9 @@ const servicesList = Object.values(servicesData);
               <span class="service-hub-card__badge">Concept to Vector</span>
               <span class="service-hub-card__price">✓ Human Craft</span>
             </div>
-            <h2 class="service-hub-card__title">
-              <a href="/services/sketch-to-digital-design">Sketch to Digital Design Service</a>
-            </h2>
+            <h3 class="service-hub-card__title">
+              <a href="/services/sketch-to-digital-design/">Sketch to Digital Design Service</a>
+            </h3>
             <p class="service-hub-card__desc">
               Turn your pencil sketch, hand-drawn concept, wireframe, or rough drawing into professional digital artwork using Illustrator, Photoshop, or the right design software.
             </p>
@@ -86,7 +115,7 @@ const servicesList = Object.values(servicesData);
 
             <div class="service-hub-card__footer">
               <span class="service-hub-card__turnaround">⚡ 12–24 Hours</span>
-              <a href="/services/sketch-to-digital-design" class="btn btn--outline btn--sm" aria-label="Explore full specifications for Sketch to Digital Design">
+              <a href="/services/sketch-to-digital-design/" class="btn btn--outline btn--sm" aria-label="Explore full specifications for Sketch to Digital Design">
                 Explore Sketch Specs →
               </a>
             </div>

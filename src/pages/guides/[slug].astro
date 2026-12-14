@@ -31,7 +31,7 @@ const whatsappUrl =
 <Layout
   title={metaTitle}
   description={metaDescription}
-  canonical={`https://aiprintstudio.com/guides/${tool.slug}`}
+  canonical={`https://aiprintstudio.com/guides/${tool.slug}/`}
 >
   <AnnouncementBar />
   <Navbar activePath="/guides" />
@@ -41,7 +41,7 @@ const whatsappUrl =
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "AI Guides", href: "/guides" },
+            { label: "AI Guides", href: "/guides/" },
             { label: tool.name },
           ]}
         />
